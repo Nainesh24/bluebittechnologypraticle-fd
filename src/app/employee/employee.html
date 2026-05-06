@@ -1,0 +1,88 @@
+<div class="container">
+
+  <!-- 🔹 FORM -->
+  <div class="form-card">
+    <h2>{{ editId ? 'Update Employee' : 'Add Employee' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Name -->
+      <div class="form-group">
+        <input formControlName="name" placeholder="Name" />
+        <small *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          Name is required
+        </small>
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <input type="number" formControlName="age" placeholder="Age" />
+        <small *ngIf="form.get('age')?.touched && form.get('age')?.errors">
+          <span *ngIf="form.get('age')?.errors?.['required']">Age is required</span>
+          <span *ngIf="form.get('age')?.errors?.['min']">Min 18</span>
+          <span *ngIf="form.get('age')?.errors?.['max']">Max 60</span>
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <input formControlName="email" placeholder="Email" />
+        <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Valid email required
+        </small>
+      </div>
+
+      <!-- Mobile -->
+      <div class="form-group">
+        <input formControlName="mobileNumber" placeholder="Mobile Number" />
+        <small *ngIf="form.get('mobileNumber')?.touched && form.get('mobileNumber')?.invalid">
+          10 digit mobile required
+        </small>
+      </div>
+
+      <button type="submit">
+        {{ editId ? 'Update' : 'Create' }}
+      </button>
+
+    </form>
+  </div>
+
+  <!-- 🔹 GRID -->
+  <div class="grid-card">
+
+    <h2>Employee List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Created</th>
+          <th>Modified</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.age }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.mobileNumber }}</td>
+
+          <td>{{ emp.createdAt | date:'short' }}</td>
+          <td>{{ getTimeAgo(emp.modifiedAt) }}</td>
+
+          <td>
+            <button class="edit" (click)="edit(emp)">Edit</button>
+            <button class="delete" (click)="delete(emp.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

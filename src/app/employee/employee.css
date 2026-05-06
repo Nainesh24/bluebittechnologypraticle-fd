@@ -1,0 +1,53 @@
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+.form-card, .grid-card {
+  background: #fff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+}
+
+small {
+  color: red;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+button.edit {
+  background: orange;
+  color: white;
+  margin-right: 5px;
+}
+
+button.delete {
+  background: red;
+  color: white;
+}
